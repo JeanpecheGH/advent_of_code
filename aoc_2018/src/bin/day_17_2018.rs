@@ -135,8 +135,8 @@ impl Reservoir {
                     Tile::WetSand
                 }
             };
-            for i in left..=right {
-                self.grid[y][i] = to_fill;
+            for tile in self.grid[y].iter_mut().take(right + 1).skip(left) {
+                *tile = to_fill;
             }
         } else {
             self.grid[y][x] = Tile::WetSand;

@@ -106,9 +106,9 @@ impl RockStructure {
                 let max_x = max(line[0].0, line[1].0) - self.min_x;
                 let min_y = min(line[0].1, line[1].1);
                 let max_y = max(line[0].1, line[1].1);
-                for i in min_x..=max_x {
-                    for j in min_y..=max_y {
-                        self.grid[j][i] = Some(false);
+                for row in self.grid.iter_mut().take(max_y + 1).skip(min_y) {
+                    for sand in row.iter_mut().take(max_x + 1).skip(min_x) {
+                        *sand = Some(false);
                     }
                 }
             })

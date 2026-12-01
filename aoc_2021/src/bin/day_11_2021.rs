@@ -10,10 +10,10 @@ impl DumboOctopus {
     fn reset_flashed(&mut self) -> usize {
         let mut nb_flashed: usize = 0;
 
-        for x in 0..10 {
-            for y in 0..10 {
-                if self.octopuses[y][x] == 10 {
-                    self.octopuses[y][x] = 0;
+        for row in self.octopuses.iter_mut() {
+            for octo in row.iter_mut() {
+                if *octo == 10 {
+                    *octo = 0;
                     nb_flashed += 1;
                 }
             }

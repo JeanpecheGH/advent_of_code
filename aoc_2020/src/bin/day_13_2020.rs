@@ -10,7 +10,7 @@ fn main() {
 
     let mut waiting_times: Vec<(usize, usize)> =
         buses.iter().map(|&b| (b, b - timestamp % b)).collect();
-    waiting_times.sort_by(|a, b| a.1.cmp(&b.1));
+    waiting_times.sort_by_key(|p| p.1);
     let first_bus = waiting_times.first().unwrap();
     println!(
         "Part1: The first bus departure is bus {} in {} minutes. The product is {}",

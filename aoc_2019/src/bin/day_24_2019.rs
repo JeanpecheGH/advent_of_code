@@ -64,9 +64,9 @@ impl Bugs {
 
     #[allow(dead_code)]
     fn print(&self) {
-        for y in 0..SIZE {
-            for x in 0..SIZE {
-                let c: char = if self.grid[y][x] { '#' } else { '.' };
+        for row in &self.grid {
+            for &tile in row {
+                let c: char = if tile { '#' } else { '.' };
                 print!("{c}");
             }
             println!();
@@ -107,7 +107,7 @@ impl FromStr for Eris {
     type Err = ();
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let bugs: Bugs = s.parse().unwrap();
+        let bugs: Bugs = s.parse()?;
         let scores: HashSet<usize> = HashSet::from([bugs.score()]);
         Ok(Eris { bugs, scores })
     }
@@ -404,7 +404,7 @@ impl FromStr for RecursiveEris {
     type Err = ();
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let bugs: Bugs = s.parse().unwrap();
+        let bugs: Bugs = s.parse()?;
         let levels: VecDeque<Bugs> = VecDeque::from([bugs]);
         Ok(RecursiveEris { levels })
     }

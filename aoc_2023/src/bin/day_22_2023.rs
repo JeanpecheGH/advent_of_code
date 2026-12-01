@@ -142,7 +142,7 @@ impl BrickPile {
     fn stack_bricks(&self) -> Vec<Brick> {
         let mut sorted_pile = self.pile.clone();
         //Sort by lowest altitude
-        sorted_pile.sort_by(|a, b| a.start.2.cmp(&b.start.2));
+        sorted_pile.sort_by_key(|brick| brick.start.2);
 
         let mut all_parts: HashSet<Pos3> = HashSet::new();
 

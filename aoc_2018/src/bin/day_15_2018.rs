@@ -176,7 +176,7 @@ impl CaveBattle {
             .map(|p| (p, unit.pos.distance(p)))
             .collect();
 
-        targets.sort_by(|(_, a), (_, b)| a.cmp(b));
+        targets.sort_by_key(|&(_, a)| a);
 
         //Find best target to move to
         let move_to: Option<Pos> = targets

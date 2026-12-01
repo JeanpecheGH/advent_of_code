@@ -130,8 +130,7 @@ impl MovieTheater {
         });
 
         for (i, &tile) in self.tiles.iter().enumerate() {
-            for j in (i + 1)..self.tiles.len() {
-                let other: Pos = self.tiles[j];
+            for &other in self.tiles.iter().skip(i + 1) {
                 let area: usize = (tile.0.abs_diff(other.0) + 1) * (tile.1.abs_diff(other.1) + 1);
                 if area > largest_rectangle {
                     largest_rectangle = area;

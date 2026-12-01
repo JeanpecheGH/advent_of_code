@@ -54,7 +54,7 @@ impl Instructions {
             result.push(min);
 
             //Remove applied element from blockers and clean empty blockers
-            for (_, v) in blockers.iter_mut() {
+            for v in blockers.values_mut() {
                 v.remove(&min);
             }
             blockers.retain(|_, v| !v.is_empty());
@@ -104,7 +104,7 @@ impl Instructions {
                         result.push(*c);
 
                         //Remove applied element from blockers and clean empty blockers
-                        for (_, v) in blockers.iter_mut() {
+                        for v in blockers.values_mut() {
                             v.remove(c);
                         }
                         *w = None;

@@ -151,8 +151,8 @@ impl TracksCircuit {
             self.carts[i].advance(&self.grid[y][x]);
             let p: Pos = self.carts[i].pos;
 
-            for j in 0..n {
-                if i != j && p == self.carts[j].pos {
+            for (j, cart) in self.carts.iter().enumerate() {
+                if i != j && p == cart.pos {
                     collisions.push(p)
                 }
             }

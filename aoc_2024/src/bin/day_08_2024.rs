@@ -58,8 +58,8 @@ impl Antennas {
 
         let antinodes: FxHashSet<PosI> = self
             .antennas
-            .iter()
-            .flat_map(|(_, v)| {
+            .values()
+            .flat_map(|v| {
                 v.iter()
                     .combinations(2)
                     // Compute all antinodes for a given pair of same-frequency antennas

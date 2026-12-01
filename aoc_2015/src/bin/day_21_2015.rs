@@ -237,7 +237,7 @@ fn valid_equipments(
 }
 
 fn pick_equipment(mut equipments: Vec<Equipment>, cheapest: bool) -> Option<Equipment> {
-    equipments.sort_by(|&a, &b| a.price().cmp(&b.price()));
+    equipments.sort_by_key(|&a| a.price());
     if cheapest {
         equipments.first().copied()
     } else {

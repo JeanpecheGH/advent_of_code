@@ -128,5 +128,5 @@ fn delimiters_ones(start: usize, end: usize, div: usize) -> usize {
 
 //First delimiter has index 1
 fn nth_delimiter(n: isize) -> bool {
-    (((-n & n) << 1) & n) != 0
+    ((n.isolate_lowest_one() << 1) & n) != 0
 }

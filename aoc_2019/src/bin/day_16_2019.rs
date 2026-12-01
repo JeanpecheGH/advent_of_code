@@ -11,8 +11,8 @@ impl Transmission {
         let size = self.elements.len();
         let mut new_elements: Vec<i32> = vec![0; size];
         let pattern: Vec<i32> = vec![0, 1, 0, -1];
-        for i in 0..size {
-            let n: i32 = self.elements[i] as i32;
+        for (i, &elem) in self.elements.iter().enumerate().take(size) {
+            let n: i32 = elem as i32;
             //Distribute this element in every output elements
             for (j, elem) in new_elements.iter_mut().enumerate().take(i + 1) {
                 let i_plus: i32 = i as i32 + 1;

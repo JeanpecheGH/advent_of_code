@@ -143,7 +143,7 @@ impl MessagesAndRules {
     }
 
     fn compute_rules(&mut self, part_two: bool) {
-        self.rules.sort_by(|a, b| a.id.cmp(&b.id));
+        self.rules.sort_by_key(|a| a.id);
 
         while self.rules.iter().any(|r| r.has_ref) {
             for i in 0..self.rules.len() {

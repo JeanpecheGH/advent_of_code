@@ -208,8 +208,8 @@ impl Chamber {
         println!("Printing chamber");
         let size = self.tower_size() + 1;
         for j in (0..size).rev() {
-            for i in 0..WIDTH {
-                let c: char = if self.grid[i][j] { '#' } else { '.' };
+            for col in self.grid.iter() {
+                let c: char = if col[j] { '#' } else { '.' };
                 print!("{c}");
             }
             println!();

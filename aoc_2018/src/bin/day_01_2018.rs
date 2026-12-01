@@ -51,10 +51,9 @@ impl Calibration {
             .into_iter()
             .filter(|(_, pairs)| pairs.len() > 1)
             .map(|(_, mut pairs)| {
-                if incr > 0 {
-                    pairs.sort_by(|(_, a), (_, b)| a.cmp(b))
-                } else {
-                    pairs.sort_by(|(_, a), (_, b)| b.cmp(a))
+                pairs.sort_by_key(|a| a.1);
+                if incr <= 0 {
+                    pairs.reverse();
                 }
                 let triplet: (isize, usize, isize) = pairs.windows(2).fold(
                     (isize::MAX, usize::MAX, 0),

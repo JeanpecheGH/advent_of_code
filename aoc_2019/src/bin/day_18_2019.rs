@@ -384,49 +384,45 @@ impl Tunnels {
         let mut nodes: Vec<AStarNode> = vec![start_node];
         let mut visited_pos: HashSet<Pos> = HashSet::from([start]);
         loop {
-            if let Some(best_node) = nodes.pop() {
-                if best_node.pos == end {
-                    return Some((best_node.dist, best_node.doors));
-                }
-                //Build the new nodes from the current neighbours
-                let new_nodes: Vec<AStarNode> = best_node
-                    .pos
-                    .neighbours()
-                    .into_iter()
-                    .filter_map(|p @ Pos(x, y)| {
-                        let c: char = self.grid[y][x];
-                        match c {
-                            '#' => None,
-                            'A'..='Z' => {
-                                let mut doors: Vec<char> = best_node.doors.clone();
-                                doors.push(c);
-                                Some(AStarNode {
-                                    pos: p,
-                                    dist: best_node.dist + 1,
-                                    doors,
-                                })
-                            }
-                            _ => Some(AStarNode {
+            let best_node = nodes.pop()?;
+            if best_node.pos == end {
+                return Some((best_node.dist, best_node.doors));
+            }
+            //Build the new nodes from the current neighbours
+            let new_nodes: Vec<AStarNode> = best_node
+                .pos
+                .neighbours()
+                .into_iter()
+                .filter_map(|p @ Pos(x, y)| {
+                    let c: char = self.grid[y][x];
+                    match c {
+                        '#' => None,
+                        'A'..='Z' => {
+                            let mut doors: Vec<char> = best_node.doors.clone();
+                            doors.push(c);
+                            Some(AStarNode {
                                 pos: p,
                                 dist: best_node.dist + 1,
-                                doors: best_node.doors.clone(),
-                            }),
+                                doors,
+                            })
                         }
-                    })
-                    .collect();
+                        _ => Some(AStarNode {
+                            pos: p,
+                            dist: best_node.dist + 1,
+                            doors: best_node.doors.clone(),
+                        }),
+                    }
+                })
+                .collect();
 
-                new_nodes
-                    .into_iter()
-                    //Filter already visited positions
-                    .filter(|node| visited_pos.insert(node.pos))
-                    .for_each(|node| {
-                        let i: usize = nodes.partition_point(|x| x.score(end) > node.score(end));
-                        nodes.insert(i, node);
-                    })
-            } else {
-                //The node cannot reach the end
-                return None;
-            }
+            new_nodes
+                .into_iter()
+                //Filter already visited positions
+                .filter(|node| visited_pos.insert(node.pos))
+                .for_each(|node| {
+                    let i: usize = nodes.partition_point(|x| x.score(end) > node.score(end));
+                    nodes.insert(i, node);
+                })
         }
     }
 

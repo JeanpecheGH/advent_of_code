@@ -76,7 +76,7 @@ impl TicketSystem {
         //Each field has 1 more valid column compared to the previous one, this is the one we get
         let mut found_columns: HashSet<usize> = HashSet::new();
         let mut sorted_names: Vec<String> = vec!["".to_string(); self.fields.len()];
-        candidate_columns.sort_by(|(_, set_a), (_, set_b)| set_a.len().cmp(&set_b.len()));
+        candidate_columns.sort_by_key(|(_, set)| set.len());
         candidate_columns.into_iter().for_each(|(name, columns)| {
             let idx: usize = columns
                 .into_iter()

@@ -50,7 +50,7 @@ impl Grove {
         (-1..=1)
             .cartesian_product(-1..=1)
             .filter(|(i, j)| *i != 0 || *j != 0)
-            .map(|(i, j)| (((x as isize + i) as usize), (y as isize + j) as usize))
+            .map(|(i, j)| ((x as isize + i) as usize, (y as isize + j) as usize))
             .map(|(i, j)| self.grid[j][i])
             .collect()
     }
@@ -112,8 +112,8 @@ impl Grove {
 
         let mut top_x: usize = 0;
         'outer: loop {
-            for j in top_y..=bot_y {
-                if self.grid[j][top_x] {
+            for row in self.grid.iter().take(bot_y + 1).skip(top_y) {
+                if row[top_x] {
                     break 'outer;
                 }
             }
@@ -122,8 +122,8 @@ impl Grove {
 
         let mut bot_x: usize = self.grid.len() - 1;
         'outer: loop {
-            for j in top_y..=bot_y {
-                if self.grid[j][bot_x] {
+            for row in self.grid.iter().take(bot_y + 1).skip(top_y) {
+                if row[bot_x] {
                     break 'outer;
                 }
             }

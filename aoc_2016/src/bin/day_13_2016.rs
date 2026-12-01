@@ -44,9 +44,9 @@ impl Maze {
     }
 
     fn print(&self) {
-        for y in 0..self.grid.len() {
-            for x in 0..self.grid[y].len() {
-                let c: char = match self.grid[y][x] {
+        for row in self.grid {
+            for tile in row {
+                let c: char = match tile {
                     Some(true) => '.',
                     Some(false) => '#',
                     None => ' ',
