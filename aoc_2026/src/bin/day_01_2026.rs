@@ -40,7 +40,7 @@ fn main() {
         most_common
     );
     println!(
-        "Part1: The product of the 3 least common IDs is {}",
+        "Part2: The product of the 3 least common IDs is {}",
         least_common
     );
     println!("Computing time: {:?}", now.elapsed());
