@@ -4,6 +4,8 @@ use itertools::Itertools;
 pub struct Pos(pub usize, pub usize);
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
 pub struct PosI(pub isize, pub isize);
+#[derive(Copy, Clone, Debug, PartialEq)]
+pub struct PosF(pub f64, pub f64);
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
 pub struct Pos3(pub usize, pub usize, pub usize);
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -105,6 +107,16 @@ impl PosI {
 
     pub fn add(&self, PosI(x, y): PosI) -> PosI {
         PosI(self.0 + x, self.1 + y)
+    }
+}
+
+impl PosF {
+    pub fn sub(&self, PosF(x, y): PosF) -> PosF {
+        PosF(self.0 - x, self.1 - y)
+    }
+
+    pub fn add(&self, PosF(x, y): PosF) -> PosF {
+        PosF(self.0 + x, self.1 + y)
     }
 }
 
