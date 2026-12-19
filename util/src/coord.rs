@@ -1,3 +1,4 @@
+use crate::orientation::Dir;
 use itertools::Itertools;
 
 #[derive(Copy, Clone, Debug, Eq, Hash, PartialEq)]
@@ -68,6 +69,15 @@ impl Pos {
                 )
             })
             .collect()
+    }
+
+    pub fn to_dir(&self, dir: Dir) -> Pos {
+        match dir {
+            Dir::North => Pos(self.0, self.1 - 1),
+            Dir::East => Pos(self.0 + 1, self.1),
+            Dir::South => Pos(self.0, self.1 + 1),
+            Dir::West => Pos(self.0 - 1, self.1),
+        }
     }
 }
 

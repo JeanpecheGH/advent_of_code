@@ -34,6 +34,11 @@ impl Dir {
     }
 
     pub fn half_turn(&self) -> Self {
-        self.turn_left().turn_left()
+        match self {
+            Dir::North => Dir::South,
+            Dir::East => Dir::West,
+            Dir::South => Dir::North,
+            Dir::West => Dir::East,
+        }
     }
 }
