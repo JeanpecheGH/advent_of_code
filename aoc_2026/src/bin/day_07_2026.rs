@@ -84,7 +84,7 @@ impl EmergencyInstructions {
         let mut equals: HashMap<String, Vec<String>> = HashMap::new();
         let mut to_remove: HashSet<usize> = HashSet::new();
         let mut to_add: Vec<Instruction> = Vec::new();
-        for ((i, instr_1), (j, instr_2)) in instructions.iter().enumerate().tuple_combinations() {
+        for [(i, instr_1), (j, instr_2)] in instructions.iter().enumerate().array_combinations() {
             match (instr_1, instr_2) {
                 // Process Instruction::From in double (A is X from C && B is X from C meaning A==B)
                 (Instruction::From(a, dist_1, b), Instruction::From(c, dist_2, d))

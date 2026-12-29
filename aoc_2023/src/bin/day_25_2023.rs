@@ -4,7 +4,7 @@ use nom::multi::separated_list1;
 use nom::sequence::terminated;
 use nom::IResult;
 use nom::Parser;
-use rand::{rng, Rng};
+use rand::{rng, RngExt};
 use std::collections::HashSet;
 use std::str::FromStr;
 
