@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use fxhash::FxHashMap;
+use rustc_hash::FxHashMap;
 use util::coord::PosI;
 
 type PathDict = FxHashMap<(char, char), KeypadPath>;

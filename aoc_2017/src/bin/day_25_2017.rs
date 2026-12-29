@@ -1,10 +1,10 @@
-use fxhash::FxHashMap;
+use nom::IResult;
+use nom::Parser;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::character::complete::{anychar, char, line_ending};
 use nom::sequence::{delimited, terminated};
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::collections::VecDeque;
 use std::str::FromStr;
 use util::basic_parser::parse_usize;

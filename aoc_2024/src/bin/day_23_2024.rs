@@ -1,11 +1,11 @@
 use nom::Parser;
 use std::str::FromStr;
 
-use fxhash::{FxHashMap, FxHashSet};
 use itertools::Itertools;
 use nom::character::complete::anychar;
 use nom::multi::count;
-use nom::{character::complete::char, sequence::separated_pair, IResult};
+use nom::{IResult, character::complete::char, sequence::separated_pair};
+use rustc_hash::{FxHashMap, FxHashSet};
 
 struct LanParty {
     pairs: Vec<(usize, usize)>,

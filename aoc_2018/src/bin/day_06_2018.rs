@@ -1,9 +1,9 @@
-use fxhash::{FxHashMap, FxHashSet};
-use nom::bytes::complete::tag;
-use nom::sequence::separated_pair;
 use nom::IResult;
 use nom::Parser;
-use std::cmp::{max, min, Ordering};
+use nom::bytes::complete::tag;
+use nom::sequence::separated_pair;
+use rustc_hash::{FxHashMap, FxHashSet};
+use std::cmp::{Ordering, max, min};
 use std::str::FromStr;
 use util::basic_parser::parse_usize;
 use util::coord::Pos;
@@ -100,7 +100,9 @@ fn main() {
     let (largest_area, in_range_area) = coordinates.areas(10000);
 
     println!("Part1: The largest area for an inside coordinate is {largest_area}");
-    println!("Part2: The area of the region with a total distance to the points less thant 10000 is {in_range_area}");
+    println!(
+        "Part2: The area of the region with a total distance to the points less thant 10000 is {in_range_area}"
+    );
     println!("Computing time: {:?}", now.elapsed());
 }
 

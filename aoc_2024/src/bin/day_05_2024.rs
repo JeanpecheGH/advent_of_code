@@ -1,10 +1,10 @@
-use fxhash::FxHashMap;
 use itertools::Itertools;
+use nom::IResult;
+use nom::Parser;
 use nom::character::complete::char;
 use nom::multi::separated_list1;
 use nom::sequence::separated_pair;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::cmp::Ordering;
 use std::str::FromStr;
 use util::basic_parser::parse_usize;

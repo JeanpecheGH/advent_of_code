@@ -1,11 +1,11 @@
-use fxhash::FxHashSet;
+use nom::IResult;
+use nom::Parser;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::character::complete::{anychar, char};
 use nom::combinator::map;
 use nom::sequence::{separated_pair, terminated};
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashSet;
 use std::cmp::{max, min};
 use std::str::FromStr;
 use util::basic_parser::parse_usize;

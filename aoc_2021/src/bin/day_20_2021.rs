@@ -1,6 +1,6 @@
-use fxhash::FxHashSet;
 use itertools::Itertools;
 use itertools::MinMaxResult::MinMax;
+use rustc_hash::FxHashSet;
 use std::str::FromStr;
 use util::coord::PosI;
 use util::split_blocks;
@@ -43,17 +43,9 @@ impl TrenchImage {
                                     }
                                 })
                                 .collect();
-                            let index: usize =
-                                nine.into_iter().fold(
-                                    0,
-                                    |acc, b| {
-                                        if b {
-                                            acc * 2 + 1
-                                        } else {
-                                            acc * 2
-                                        }
-                                    },
-                                );
+                            let index: usize = nine
+                                .into_iter()
+                                .fold(0, |acc, b| if b { acc * 2 + 1 } else { acc * 2 });
                             if self.enhancement_hash[index] {
                                 new_pixels.insert(PosI(x, y));
                             }

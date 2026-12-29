@@ -1,10 +1,10 @@
-use fxhash::FxHashMap;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::{tag, take};
 use nom::character::complete::anychar;
 use nom::multi::many1;
 use nom::sequence::preceded;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::collections::VecDeque;
 use std::str::FromStr;
 use util::basic_parser::title;
@@ -143,7 +143,10 @@ fn main() {
     let s = util::file_as_string("aoc_2018/input/day_12.txt").expect("Cannot open input file");
     let mut row: PotsRow = s.parse().unwrap();
 
-    println!("Part1: After 20 generations, the sum of the numbers of all pots which contain a plant is {}", row.n_generations(20));
+    println!(
+        "Part1: After 20 generations, the sum of the numbers of all pots which contain a plant is {}",
+        row.n_generations(20)
+    );
     println!(
         "Part2: After 50 billion generations, this sum will be {}",
         row.generations_until_stable(50_000_000_000)

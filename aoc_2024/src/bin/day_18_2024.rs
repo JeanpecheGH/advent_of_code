@@ -1,8 +1,8 @@
-use fxhash::{FxHashMap, FxHashSet};
-use nom::character::complete::char;
-use nom::sequence::separated_pair;
 use nom::IResult;
 use nom::Parser;
+use nom::character::complete::char;
+use nom::sequence::separated_pair;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 use std::str::FromStr;

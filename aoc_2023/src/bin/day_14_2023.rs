@@ -60,7 +60,7 @@ impl Platform {
         Pos(new_x as usize, new_y as usize)
     }
 
-    fn x_range(&self, dir: Dir) -> impl Iterator<Item = usize> {
+    fn x_range(&self, dir: Dir) -> impl Iterator<Item = usize> + use<> {
         let w: usize = self.rocks[0].len();
         match dir {
             Dir::North => Either::Left(0..w),
@@ -70,7 +70,7 @@ impl Platform {
         }
     }
 
-    fn y_range(&self, dir: Dir) -> impl Iterator<Item = usize> {
+    fn y_range(&self, dir: Dir) -> impl Iterator<Item = usize> + use<> {
         let h: usize = self.rocks.len();
         match dir {
             Dir::North => Either::Left(0..h),

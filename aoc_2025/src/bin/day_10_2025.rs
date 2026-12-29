@@ -1,4 +1,3 @@
-use fxhash::FxHashMap;
 use itertools::Itertools;
 use nom::IResult;
 use nom::Parser;
@@ -7,6 +6,7 @@ use nom::character::char;
 use nom::multi::{many1, separated_list1};
 use nom::sequence::{delimited, preceded};
 use rayon::prelude::*;
+use rustc_hash::FxHashMap;
 use std::iter::Sum;
 use std::str::FromStr;
 use util::basic_parser::parse_usize;

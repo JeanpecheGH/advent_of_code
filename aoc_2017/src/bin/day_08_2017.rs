@@ -1,10 +1,10 @@
-use fxhash::FxHashMap;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::{tag, take_till};
 use nom::character::complete::{alpha1, space1};
 use nom::combinator::map;
 use nom::sequence::terminated;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 use util::basic_parser::parse_isize;
 
@@ -152,7 +152,9 @@ fn main() {
     let s = util::file_as_string("aoc_2017/input/day_08.txt").expect("Cannot open input file");
     let mut reg: ILikeRegisters = s.parse().unwrap();
     let (largest_at_end, largest_during): (isize, isize) = reg.apply_instructions();
-    println!("Part1: After applying the instructions, the largest value of any register is {largest_at_end}");
+    println!(
+        "Part1: After applying the instructions, the largest value of any register is {largest_at_end}"
+    );
     println!("Part2: The largest value of any register during the process was {largest_during}");
     println!("Computing time: {:?}", now.elapsed());
 }

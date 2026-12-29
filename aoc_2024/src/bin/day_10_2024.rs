@@ -1,4 +1,4 @@
-use fxhash::FxHashSet;
+use rustc_hash::FxHashSet;
 use std::str::FromStr;
 use util::coord::Pos;
 
@@ -43,7 +43,7 @@ impl TrailMap {
             .flat_map(|(y, row)| {
                 row.iter()
                     .enumerate()
-                    .filter(|(_, &height)| height == 0)
+                    .filter(|&(_, height)| *height == 0)
                     .map(|(x, _)| Pos(x, y))
                     .collect::<Vec<Pos>>()
             })

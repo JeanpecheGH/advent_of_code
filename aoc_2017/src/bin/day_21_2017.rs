@@ -1,11 +1,11 @@
-use fxhash::FxHashMap;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::{tag, take_till};
 use nom::character::complete::char;
 use nom::combinator::rest;
 use nom::multi::separated_list1;
 use nom::sequence::separated_pair;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 
 const INPUT: &str = ".#./..#/###";
@@ -138,17 +138,19 @@ impl Fractal {
 
         //Find the corresponding rule for each submatrix
         squares.iter_mut().for_each(|row| {
-            row.iter_mut().for_each(|sq| loop {
-                if let Some(target) = self.rules.get(sq) {
-                    *sq = target.clone();
-                    break;
+            row.iter_mut().for_each(|sq| {
+                loop {
+                    if let Some(target) = self.rules.get(sq) {
+                        *sq = target.clone();
+                        break;
+                    }
+                    let mirror: Square = sq.mirror();
+                    if let Some(target) = self.rules.get(&mirror) {
+                        *sq = target.clone();
+                        break;
+                    }
+                    *sq = sq.rotate();
                 }
-                let mirror: Square = sq.mirror();
-                if let Some(target) = self.rules.get(&mirror) {
-                    *sq = target.clone();
-                    break;
-                }
-                *sq = sq.rotate();
             })
         });
 

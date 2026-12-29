@@ -1,5 +1,5 @@
-use fxhash::FxHashMap;
 use itertools::Itertools;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 
 #[derive(Debug, Clone)]
@@ -64,11 +64,7 @@ impl SyntaxScoring {
             .iter()
             .filter_map(|l| {
                 let s: usize = SyntaxScoring::parse_line_syntax(l, false);
-                if s > 0 {
-                    Some(s)
-                } else {
-                    None
-                }
+                if s > 0 { Some(s) } else { None }
             })
             .sorted()
             .collect();

@@ -1,11 +1,11 @@
-use fxhash::FxHashMap;
 use itertools::Itertools;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::{alpha1, char};
 use nom::multi::separated_list1;
 use nom::sequence::preceded;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 
 #[derive(Debug, Clone)]

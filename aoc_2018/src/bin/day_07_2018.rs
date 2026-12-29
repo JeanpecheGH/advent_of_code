@@ -1,10 +1,10 @@
-use fxhash::{FxHashMap, FxHashSet};
 use itertools::Itertools;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::anychar;
 use nom::sequence::{preceded, separated_pair};
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 use std::str::FromStr;

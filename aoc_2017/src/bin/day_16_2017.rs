@@ -1,13 +1,13 @@
-use fxhash::FxHashMap;
 use itertools::Itertools;
+use nom::IResult;
+use nom::Parser;
 use nom::branch::alt;
 use nom::bytes::complete::take_till;
 use nom::character::complete::{anychar, char};
 use nom::combinator::map;
 use nom::multi::separated_list1;
 use nom::sequence::{preceded, separated_pair};
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 use util::basic_parser::parse_usize;
 

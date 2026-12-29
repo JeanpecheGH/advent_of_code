@@ -1,8 +1,8 @@
-use fxhash::FxHashMap;
-use nom::character::complete::{char, line_ending};
-use nom::sequence::{preceded, separated_pair, terminated};
 use nom::IResult;
 use nom::Parser;
+use nom::character::complete::{char, line_ending};
+use nom::sequence::{preceded, separated_pair, terminated};
+use rustc_hash::FxHashMap;
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 use std::str::FromStr;

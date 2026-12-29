@@ -1,10 +1,10 @@
-use fxhash::{FxHashMap, FxHashSet};
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::{char, space1};
 use nom::multi::separated_list1;
 use nom::sequence::delimited;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::str::FromStr;
 use util::basic_parser::{parse_usize, title};
 use util::split_blocks;

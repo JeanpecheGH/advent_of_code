@@ -1,10 +1,10 @@
-use fxhash::FxHashMap;
 use nom::IResult;
 use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::{alpha1, space1};
 use nom::multi::separated_list1;
 use nom::sequence::terminated;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 
 struct Reactor {

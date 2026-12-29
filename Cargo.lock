@@ -35,9 +35,9 @@ dependencies = [
 name = "aoc_2017"
 version = "0.1.0"
 dependencies = [
- "fxhash",
  "itertools",
  "nom",
+ "rustc-hash",
  "util",
 ]
 
@@ -45,10 +45,10 @@ dependencies = [
 name = "aoc_2018"
 version = "0.1.0"
 dependencies = [
- "fxhash",
  "itertools",
  "nom",
  "nom_permutation",
+ "rustc-hash",
  "util",
 ]
 
@@ -72,9 +72,9 @@ dependencies = [
 name = "aoc_2021"
 version = "0.1.0"
 dependencies = [
- "fxhash",
  "itertools",
  "nom",
+ "rustc-hash",
  "util",
 ]
 
@@ -103,10 +103,10 @@ name = "aoc_2024"
 version = "0.1.0"
 dependencies = [
  "bitvec",
- "fxhash",
  "itertools",
  "nom",
  "rayon",
+ "rustc-hash",
  "util",
 ]
 
@@ -114,10 +114,10 @@ dependencies = [
 name = "aoc_2025"
 version = "0.1.0"
 dependencies = [
- "fxhash",
  "itertools",
  "nom",
  "rayon",
+ "rustc-hash",
  "util",
  "z3",
 ]
@@ -126,10 +126,10 @@ dependencies = [
 name = "aoc_2026"
 version = "0.1.0"
 dependencies = [
- "fxhash",
  "itertools",
  "nom",
  "rayon",
+ "rustc-hash",
  "util",
 ]
 
@@ -144,12 +144,6 @@ dependencies = [
  "tap",
  "wyz",
 ]
-
-[[package]]
-name = "byteorder"
-version = "1.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "cfg-if"
@@ -213,15 +207,6 @@ name = "funty"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e6d5a32815ae3f33302d95fdcb2ce17862f8c65363dcfd29360480ba1001fc9c"
-
-[[package]]
-name = "fxhash"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c31b6d751ae2c7f11320402d34e41349dd1016f8d5d45e48c4312bc8625af50c"
-dependencies = [
- "byteorder",
-]
 
 [[package]]
 name = "getrandom"
@@ -395,6 +380,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
+name = "rustc-hash"
+version = "2.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+
+[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -463,9 +454,9 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 name = "util"
 version = "0.1.0"
 dependencies = [
- "fxhash",
  "itertools",
  "nom",
+ "rustc-hash",
 ]
 
 [[package]]

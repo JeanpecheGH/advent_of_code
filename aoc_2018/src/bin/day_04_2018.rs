@@ -1,12 +1,12 @@
-use fxhash::FxHashMap;
+use nom::IResult;
+use nom::Parser;
 use nom::branch::alt;
 use nom::bytes::complete::{tag, take};
 use nom::character::complete::char;
 use nom::combinator::rest;
 use nom::multi::separated_list1;
 use nom::sequence::{delimited, preceded, separated_pair, terminated};
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::cmp::Ordering;
 use std::str::FromStr;
 use util::basic_parser::parse_usize;
@@ -167,11 +167,7 @@ impl Records {
                     naps.iter()
                         .enumerate()
                         .fold((0usize, 0usize), |(minute, max), (i, &v)| {
-                            if v > max {
-                                (i, v)
-                            } else {
-                                (minute, max)
-                            }
+                            if v > max { (i, v) } else { (minute, max) }
                         }),
                 )
             })

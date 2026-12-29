@@ -1,14 +1,14 @@
 use nom::Parser;
 use std::{collections::VecDeque, str::FromStr};
 
-use fxhash::FxHashMap;
 use itertools::Itertools;
 use nom::{
+    IResult,
     bytes::complete::tag,
     character::complete::{alphanumeric1, char},
     sequence::{preceded, separated_pair},
-    IResult,
 };
+use rustc_hash::FxHashMap;
 use util::{basic_parser::parse_usize, split_blocks};
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]

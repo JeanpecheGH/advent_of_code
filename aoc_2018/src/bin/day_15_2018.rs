@@ -1,6 +1,6 @@
-use fxhash::FxHashSet;
 use itertools::Itertools;
-use std::cmp::{min_by, Ordering};
+use rustc_hash::FxHashSet;
+use std::cmp::{Ordering, min_by};
 use std::collections::BinaryHeap;
 use std::str::FromStr;
 use util::coord::Pos;

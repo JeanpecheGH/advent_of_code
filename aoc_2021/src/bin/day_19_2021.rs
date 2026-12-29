@@ -1,9 +1,9 @@
-use fxhash::{FxHashMap, FxHashSet};
 use itertools::Itertools;
-use nom::character::complete::char;
-use nom::multi::separated_list1;
 use nom::IResult;
 use nom::Parser;
+use nom::character::complete::char;
+use nom::multi::separated_list1;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::str::FromStr;
 use util::basic_parser::parse_isize;
 use util::coord::Pos3I;

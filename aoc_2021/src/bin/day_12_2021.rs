@@ -1,8 +1,8 @@
-use fxhash::FxHashMap;
-use nom::character::complete::{alpha1, char};
-use nom::sequence::separated_pair;
 use nom::IResult;
 use nom::Parser;
+use nom::character::complete::{alpha1, char};
+use nom::sequence::separated_pair;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 
 #[derive(Debug, Clone)]

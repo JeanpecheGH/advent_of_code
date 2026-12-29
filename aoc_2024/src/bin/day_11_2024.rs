@@ -1,4 +1,4 @@
-use fxhash::{FxBuildHasher, FxHashMap};
+use rustc_hash::{FxBuildHasher, FxHashMap};
 use std::str::FromStr;
 use util::basic_parser::usize_list;
 

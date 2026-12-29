@@ -1,5 +1,5 @@
-use fxhash::{FxHashMap, FxHashSet};
 use itertools::Itertools;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::str::FromStr;
 use util::coord::PosI;
 

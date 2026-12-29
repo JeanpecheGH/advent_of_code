@@ -5,8 +5,8 @@ edition = "2024"
 
 [dependencies]
 util = { path = "../util" }
-fxhash = { workspace = true }
 itertools = { workspace = true }
 nom = { workspace = true }
 rayon = { workspace = true }
+rustc-hash = { workspace = true }
 z3 = { workspace = true }

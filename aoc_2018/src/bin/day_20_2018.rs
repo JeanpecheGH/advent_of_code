@@ -1,12 +1,12 @@
-use fxhash::FxHashMap;
+use nom::IResult;
+use nom::Parser;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::character::complete::char;
 use nom::combinator::map;
 use nom::multi::{many0, separated_list0};
 use nom::sequence::delimited;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 use util::coord::PosI;
 

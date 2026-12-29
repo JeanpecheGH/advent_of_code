@@ -1,5 +1,5 @@
-use fxhash::FxHashSet;
 use rayon::prelude::*;
+use rustc_hash::FxHashSet;
 use std::collections::BTreeSet;
 use std::str::FromStr;
 use util::coord::Pos;

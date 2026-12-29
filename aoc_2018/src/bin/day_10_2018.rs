@@ -1,9 +1,9 @@
-use fxhash::FxHashSet;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::{char, space0};
 use nom::sequence::{delimited, preceded, separated_pair};
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashSet;
 use std::cmp::{max, min};
 use std::str::FromStr;
 use util::basic_parser::parse_isize;

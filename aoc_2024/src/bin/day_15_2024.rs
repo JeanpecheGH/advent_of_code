@@ -1,4 +1,4 @@
-use fxhash::FxHashSet;
+use rustc_hash::FxHashSet;
 use std::str::FromStr;
 use util::coord::Pos;
 use util::orientation::Dir;

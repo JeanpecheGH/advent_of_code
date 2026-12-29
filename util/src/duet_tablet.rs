@@ -1,11 +1,11 @@
 use crate::basic_parser::parse_isize;
-use fxhash::FxHashMap;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
 use nom::character::complete::{anychar, char};
 use nom::sequence::{preceded, separated_pair};
 use nom::IResult;
 use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::collections::VecDeque;
 use std::str::FromStr;
 

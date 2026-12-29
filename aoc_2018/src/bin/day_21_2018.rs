@@ -1,4 +1,4 @@
-use fxhash::FxHashSet;
+use rustc_hash::FxHashSet;
 
 // #ip 2
 //00 - seti 123 0 5
@@ -86,7 +86,11 @@ fn main() {
 
     let (shortest, longest): (usize, usize) = last_int();
 
-    println!("Part1: If we set {shortest} to the register 0, the program ends after the fewest instructions");
-    println!("Part2: If we set {longest} to the register 0, the program ends after the most instructions");
+    println!(
+        "Part1: If we set {shortest} to the register 0, the program ends after the fewest instructions"
+    );
+    println!(
+        "Part2: If we set {longest} to the register 0, the program ends after the most instructions"
+    );
     println!("Computing time: {:?}", now.elapsed());
 }

@@ -1,4 +1,4 @@
-use fxhash::FxHashMap;
+use rustc_hash::FxHashMap;
 use std::{collections::hash_map::Entry, str::FromStr};
 use util::coord::Pos;
 
@@ -159,7 +159,9 @@ fn main() {
     println!(
         "Part1: There are {short} cheats during 2 picoseconds and saving at least 100 picoseconds"
     );
-    println!("Part2: If the cheats can last up to 20 picosondes, {long} are saving at least 100 picoseconds");
+    println!(
+        "Part2: If the cheats can last up to 20 picosondes, {long} are saving at least 100 picoseconds"
+    );
     println!("Computing time: {:?}", now.elapsed());
 }
 

@@ -1,11 +1,11 @@
-use fxhash::FxHashMap;
 use itertools::Itertools;
 use itertools::MinMaxResult::MinMax;
+use nom::IResult;
+use nom::Parser;
 use nom::bytes::complete::tag;
 use nom::character::complete::anychar;
 use nom::sequence::preceded;
-use nom::IResult;
-use nom::Parser;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 use util::split_blocks;
 

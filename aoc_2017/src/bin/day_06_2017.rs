@@ -1,4 +1,4 @@
-use fxhash::FxHashMap;
+use rustc_hash::FxHashMap;
 use std::str::FromStr;
 use util::basic_parser::usize_list;
 
@@ -22,11 +22,7 @@ impl Memory {
                     .fold(
                         (0, 0),
                         |(max, pos_max), (pos, &v)| {
-                            if v > max {
-                                (v, pos)
-                            } else {
-                                (max, pos_max)
-                            }
+                            if v > max { (v, pos) } else { (max, pos_max) }
                         },
                     );
 

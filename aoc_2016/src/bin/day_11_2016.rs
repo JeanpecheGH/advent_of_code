@@ -14,7 +14,7 @@ impl<const N: usize> Building<N> {
     fn is_valid(&self) -> bool {
         let half = self.items.len() / 2;
         self.items[..half].iter().enumerate().all(|(i, &chip)| {
-            chip == self.items[half + i] || self.items[half..].iter().all(|&gen| gen != chip)
+            chip == self.items[half + i] || self.items[half..].iter().all(|&g| g != chip)
         })
     }
 

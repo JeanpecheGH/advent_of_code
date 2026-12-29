@@ -1,4 +1,3 @@
-use fxhash::{FxHashMap, FxHashSet};
 use itertools::Itertools;
 use nom::IResult;
 use nom::bytes::complete::tag;
@@ -7,6 +6,7 @@ use nom::character::complete::char;
 use nom::combinator::opt;
 use nom::sequence::delimited;
 use rayon::iter::IntoParallelRefIterator;
+use rustc_hash::{FxHashMap, FxHashSet};
 use std::cmp::Ordering;
 use std::collections::BinaryHeap;
 use std::str::FromStr;
