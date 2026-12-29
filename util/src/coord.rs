@@ -79,6 +79,16 @@ impl Pos {
             Dir::West => Pos(self.0 - 1, self.1),
         }
     }
+
+    pub fn to_dir_protected(&self, dir: Dir, max_x: usize, max_y: usize) -> Option<Pos> {
+        match dir {
+            Dir::North if self.1 > 0 => Some(Pos(self.0, self.1 - 1)),
+            Dir::East if self.0 < max_x - 1 => Some(Pos(self.0 + 1, self.1)),
+            Dir::South if self.1 < max_y - 1 => Some(Pos(self.0, self.1 + 1)),
+            Dir::West if self.0 > 0 => Some(Pos(self.0 - 1, self.1)),
+            _ => None,
+        }
+    }
 }
 
 impl PosI {
