@@ -144,15 +144,15 @@ impl RecursiveEris {
 
     fn one_minute(&mut self) {
         //First, if we have any bug in the first or last layer, we add a layer in that direction
-        if let Some(b) = self.levels.front() {
-            if b.count() > 0 {
-                self.levels.push_front(Bugs::empty());
-            }
+        if let Some(b) = self.levels.front()
+            && b.count() > 0
+        {
+            self.levels.push_front(Bugs::empty());
         }
-        if let Some(b) = self.levels.back() {
-            if b.count() > 0 {
-                self.levels.push_back(Bugs::empty());
-            }
+        if let Some(b) = self.levels.back()
+            && b.count() > 0
+        {
+            self.levels.push_back(Bugs::empty());
         }
 
         //Clone the levels and compute each level based on the previous ones

@@ -8,16 +8,14 @@ struct PlutonianStones {
 impl PlutonianStones {
     fn blink(&self, times: usize) -> usize {
         let mut moving_stones: FxHashMap<usize, usize> =
-            FxHashMap::with_capacity_and_hasher(self.stones.len(), FxBuildHasher::default());
+            FxHashMap::with_capacity_and_hasher(self.stones.len(), FxBuildHasher);
         for &v in self.stones.iter() {
             *moving_stones.entry(v).or_default() += 1;
         }
 
         for _ in 0..times {
-            let mut new_stones: FxHashMap<usize, usize> = FxHashMap::with_capacity_and_hasher(
-                moving_stones.len() * 3 / 2,
-                FxBuildHasher::default(),
-            );
+            let mut new_stones: FxHashMap<usize, usize> =
+                FxHashMap::with_capacity_and_hasher(moving_stones.len() * 3 / 2, FxBuildHasher);
             for (k, v) in moving_stones {
                 match k {
                     0 => *new_stones.entry(1).or_default() += v,

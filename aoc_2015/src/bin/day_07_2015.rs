@@ -91,7 +91,7 @@ impl FromStr for Operation {
         let re =
             Regex::new(r"^(?:([0-9a-z]*)[ ])?(AND|OR|LSHIFT|RSHIFT|NOT|)[ ]?([0-9a-z]+) -> (\w*)$")
                 .unwrap();
-        let res = if let Some(cap) = re.captures_iter(input).next() {
+        if let Some(cap) = re.captures_iter(input).next() {
             let op: OperationType = OperationType::from_str(&cap[2])?;
             let target = cap[4].to_string();
             match op {
@@ -113,8 +113,7 @@ impl FromStr for Operation {
             }
         } else {
             Err(())
-        };
-        res
+        }
     }
 }
 
@@ -128,31 +127,31 @@ impl Operation {
                     }
                 }
                 OperationType::And => {
-                    if let Some(v1) = self.left.clone().unwrap().to_value(map) {
-                        if let Some(v2) = self.right.clone().unwrap().to_value(map) {
-                            map.insert(self.target.clone(), v1 & v2);
-                        }
+                    if let Some(v1) = self.left.clone().unwrap().to_value(map)
+                        && let Some(v2) = self.right.clone().unwrap().to_value(map)
+                    {
+                        map.insert(self.target.clone(), v1 & v2);
                     }
                 }
                 OperationType::Or => {
-                    if let Some(v1) = self.left.clone().unwrap().to_value(map) {
-                        if let Some(v2) = self.right.clone().unwrap().to_value(map) {
-                            map.insert(self.target.clone(), v1 | v2);
-                        }
+                    if let Some(v1) = self.left.clone().unwrap().to_value(map)
+                        && let Some(v2) = self.right.clone().unwrap().to_value(map)
+                    {
+                        map.insert(self.target.clone(), v1 | v2);
                     }
                 }
                 OperationType::Lshift => {
-                    if let Some(v1) = self.left.clone().unwrap().to_value(map) {
-                        if let Some(v2) = self.right.clone().unwrap().to_value(map) {
-                            map.insert(self.target.clone(), v1 << v2);
-                        }
+                    if let Some(v1) = self.left.clone().unwrap().to_value(map)
+                        && let Some(v2) = self.right.clone().unwrap().to_value(map)
+                    {
+                        map.insert(self.target.clone(), v1 << v2);
                     }
                 }
                 OperationType::Rshift => {
-                    if let Some(v1) = self.left.clone().unwrap().to_value(map) {
-                        if let Some(v2) = self.right.clone().unwrap().to_value(map) {
-                            map.insert(self.target.clone(), v1 >> v2);
-                        }
+                    if let Some(v1) = self.left.clone().unwrap().to_value(map)
+                        && let Some(v2) = self.right.clone().unwrap().to_value(map)
+                    {
+                        map.insert(self.target.clone(), v1 >> v2);
                     }
                 }
                 OperationType::Not => {

@@ -140,30 +140,30 @@ impl CaveMaze {
 
         loop {
             if let Some(best_node) = heap.pop() {
-                if let Some(&m) = visited_pos.get(&(best_node.pos, best_node.equipment)) {
-                    if m == best_node.minutes {
-                        if best_node.pos == self.target && best_node.equipment == Equipment::Torch {
-                            return best_node.minutes;
-                        }
-                        let new_nodes: Vec<RescueNode> = self.neighbours(&best_node);
-
-                        new_nodes
-                            .into_iter()
-                            //Filter already visited positions
-                            .filter(|node| {
-                                let key: (Pos, Equipment) = (node.pos, node.equipment);
-                                let e = visited_pos.entry(key).or_insert(usize::MAX);
-                                if node.minutes < *e {
-                                    *e = node.minutes;
-                                    true
-                                } else {
-                                    false
-                                }
-                            })
-                            .for_each(|node| {
-                                heap.push(node);
-                            })
+                if let Some(&m) = visited_pos.get(&(best_node.pos, best_node.equipment))
+                    && m == best_node.minutes
+                {
+                    if best_node.pos == self.target && best_node.equipment == Equipment::Torch {
+                        return best_node.minutes;
                     }
+                    let new_nodes: Vec<RescueNode> = self.neighbours(&best_node);
+
+                    new_nodes
+                        .into_iter()
+                        //Filter already visited positions
+                        .filter(|node| {
+                            let key: (Pos, Equipment) = (node.pos, node.equipment);
+                            let e = visited_pos.entry(key).or_insert(usize::MAX);
+                            if node.minutes < *e {
+                                *e = node.minutes;
+                                true
+                            } else {
+                                false
+                            }
+                        })
+                        .for_each(|node| {
+                            heap.push(node);
+                        })
                 }
             } else {
                 //The node cannot reach the end

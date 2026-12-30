@@ -1,9 +1,9 @@
+use nom::IResult;
+use nom::Parser;
 use nom::character::complete::{char, space0, space1};
 use nom::combinator::opt;
 use nom::multi::separated_list1;
 use nom::sequence::preceded;
-use nom::IResult;
-use nom::Parser;
 use std::str::FromStr;
 use util::basic_parser::parse_usize;
 use util::split_blocks;
@@ -17,10 +17,10 @@ impl BingoBoard {
     fn mark(&mut self, n: usize) {
         self.grid.iter_mut().for_each(|row| {
             row.iter_mut().for_each(|opt| {
-                if let Some(v) = *opt {
-                    if v == n {
-                        *opt = None;
-                    }
+                if let Some(v) = *opt
+                    && v == n
+                {
+                    *opt = None;
                 }
             })
         })
@@ -40,11 +40,7 @@ impl BingoBoard {
         } else {
             (0..5).any(|x| (0..5).all(|y| self.grid[y][x].is_none()))
         };
-        if win {
-            Some(self.score())
-        } else {
-            None
-        }
+        if win { Some(self.score()) } else { None }
     }
 }
 

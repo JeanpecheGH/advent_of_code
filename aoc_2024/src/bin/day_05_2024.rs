@@ -17,10 +17,10 @@ struct OrderingRules {
 
 impl OrderingRules {
     fn cmp(&self, a: usize, b: usize) -> Ordering {
-        if let Some(v) = self.rules.get(&a) {
-            if v.contains(&b) {
-                return Ordering::Less;
-            }
+        if let Some(v) = self.rules.get(&a)
+            && v.contains(&b)
+        {
+            return Ordering::Less;
         }
         Ordering::Greater
     }

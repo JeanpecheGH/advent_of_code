@@ -35,7 +35,7 @@ fn main() {
 
     Which means that for every atom in the first case, it takes one step to remove it (+1).
     In the second case, this means the atoms Rn+D+Ar cost one step to remove, as we are already counting the step to remove D, we can count (+0) for Rn and Ar.
-    The Y atom is also cancelled in this step, but it is also cancelling the C atom in front of it, essentially costing (-1) step to remove.
+    The Y atom is also canceled in this step, but it is also cancelling the C atom in front of it, essentially costing (-1) step to remove.
     Finally, as the final step is of the kind :
       - e => BC
     It only cost 1 step to remove the last 2 atoms, meaning we have to subtract 1 to the total previously computed
@@ -85,11 +85,11 @@ fn split_atoms(molecule: &str) -> Vec<&str> {
             _ => None,
         })
         .collect();
-    if let Some(c) = molecule.chars().last() {
-        if c.is_uppercase() {
-            let l = molecule.len();
-            v.push(&molecule[l - 1..])
-        }
+    if let Some(c) = molecule.chars().last()
+        && c.is_uppercase()
+    {
+        let l = molecule.len();
+        v.push(&molecule[l - 1..])
     }
     v
 }

@@ -19,36 +19,36 @@ impl TrenchImage {
 
         for i in 0..50 {
             let mut new_pixels: FxHashSet<PosI> = FxHashSet::default();
-            if let MinMax(min_x, max_x) = pixels.iter().map(|PosI(x, _)| *x).minmax() {
-                if let MinMax(min_y, max_y) = pixels.iter().map(|PosI(_, y)| *y).minmax() {
-                    for y in min_y - 1..=max_y + 1 {
-                        for x in min_x - 1..=max_x + 1 {
-                            let nine: Vec<bool> = (-1..=1)
-                                .cartesian_product(-1..=1)
-                                .map(|(d_y, d_x)| {
-                                    let new_x = x + d_x;
-                                    let new_y = y + d_y;
-                                    if new_x >= min_x
-                                        && new_x <= max_x
-                                        && new_y >= min_y
-                                        && new_y <= max_y
-                                    {
-                                        pixels.contains(&PosI(x + d_x, y + d_y))
-                                    } else if self.enhancement_hash[0] {
-                                        //The image is scintillating
-                                        //Every two steps, all pixels illuminate
-                                        i % 2 == 1
-                                    } else {
-                                        false
-                                    }
-                                })
-                                .collect();
-                            let index: usize = nine
-                                .into_iter()
-                                .fold(0, |acc, b| if b { acc * 2 + 1 } else { acc * 2 });
-                            if self.enhancement_hash[index] {
-                                new_pixels.insert(PosI(x, y));
-                            }
+            if let MinMax(min_x, max_x) = pixels.iter().map(|PosI(x, _)| *x).minmax()
+                && let MinMax(min_y, max_y) = pixels.iter().map(|PosI(_, y)| *y).minmax()
+            {
+                for y in min_y - 1..=max_y + 1 {
+                    for x in min_x - 1..=max_x + 1 {
+                        let nine: Vec<bool> = (-1..=1)
+                            .cartesian_product(-1..=1)
+                            .map(|(d_y, d_x)| {
+                                let new_x = x + d_x;
+                                let new_y = y + d_y;
+                                if new_x >= min_x
+                                    && new_x <= max_x
+                                    && new_y >= min_y
+                                    && new_y <= max_y
+                                {
+                                    pixels.contains(&PosI(x + d_x, y + d_y))
+                                } else if self.enhancement_hash[0] {
+                                    //The image is scintillating
+                                    //Every two steps, all pixels illuminate
+                                    i % 2 == 1
+                                } else {
+                                    false
+                                }
+                            })
+                            .collect();
+                        let index: usize = nine
+                            .into_iter()
+                            .fold(0, |acc, b| if b { acc * 2 + 1 } else { acc * 2 });
+                        if self.enhancement_hash[index] {
+                            new_pixels.insert(PosI(x, y));
                         }
                     }
                 }

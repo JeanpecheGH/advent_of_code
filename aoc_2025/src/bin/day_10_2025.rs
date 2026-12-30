@@ -182,7 +182,7 @@ impl Factory {
             let vars: Vec<Int> = (0..buttons.len())
                 .map(|i| Int::new_const(format!("x{}", i)))
                 // Should be useless, but we need it
-                .inspect(|v| opt.assert(&v.ge(0)))
+                .inspect(|v| opt.assert(v.ge(0)))
                 .collect();
 
             // Declare constraint on sum of presses
@@ -197,7 +197,7 @@ impl Factory {
                         .filter(|&(i, _)| buttons[i][j])
                         .map(|(_, var)| var),
                 );
-                opt.assert(&sum.eq(joltage as u16));
+                opt.assert(sum.eq(joltage as u16));
             }
 
             if let z3::SatResult::Sat = opt.check(&[]) {

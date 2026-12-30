@@ -247,10 +247,10 @@ impl Tunnels {
             }
 
             //This node has already be attained by a better path, skip it
-            if let Some(&dist) = best_dists.get(&best_path.hash()) {
-                if best_path.dist > dist {
-                    continue;
-                }
+            if let Some(&dist) = best_dists.get(&best_path.hash())
+                && best_path.dist > dist
+            {
+                continue;
             }
 
             //Get next all next possible keys for this path
@@ -293,10 +293,10 @@ impl Tunnels {
             }
 
             //This node has already be attained by a better path, skip it
-            if let Some(&dist) = best_dists.get(&best_path.hash()) {
-                if best_path.dist > dist {
-                    continue;
-                }
+            if let Some(&dist) = best_dists.get(&best_path.hash())
+                && best_path.dist > dist
+            {
+                continue;
             }
 
             //Get next all next possible keys for this path

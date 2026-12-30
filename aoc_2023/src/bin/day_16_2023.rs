@@ -122,15 +122,15 @@ impl BeamCave {
 
         while let Some(b) = beams.pop() {
             //Do not treat a beam going in the same direction and in the same place twice
-            if energized_set.insert(b) {
-                if let Some(beam) = b.advances(self.grid[0].len(), self.grid.len()) {
-                    let (beam, second_beam) = beam.encounters(self.tile_at(beam.pos));
+            if energized_set.insert(b)
+                && let Some(beam) = b.advances(self.grid[0].len(), self.grid.len())
+            {
+                let (beam, second_beam) = beam.encounters(self.tile_at(beam.pos));
 
-                    if let Some(s) = second_beam {
-                        beams.push(s)
-                    }
-                    beams.push(beam);
+                if let Some(s) = second_beam {
+                    beams.push(s)
                 }
+                beams.push(beam);
             }
         }
 

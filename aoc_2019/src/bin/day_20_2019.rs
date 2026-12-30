@@ -86,10 +86,10 @@ impl DonutMaze {
             }
 
             //This node has already be attained by a better path, skip it
-            if let Some(&steps) = best_dists.get(&best_path.tile) {
-                if best_path.steps > steps {
-                    continue;
-                }
+            if let Some(&steps) = best_dists.get(&best_path.tile)
+                && best_path.steps > steps
+            {
+                continue;
             }
 
             //Get next all next possible nodes from this tile
@@ -146,10 +146,10 @@ impl DonutMaze {
             }
 
             //This node has already be attained by a better path, skip it
-            if let Some(&steps) = best_dists.get(&(best_path.tile, best_path.level)) {
-                if best_path.steps > steps {
-                    continue;
-                }
+            if let Some(&steps) = best_dists.get(&(best_path.tile, best_path.level))
+                && best_path.steps > steps
+            {
+                continue;
             }
 
             //Get next all next possible nodes from this tile
