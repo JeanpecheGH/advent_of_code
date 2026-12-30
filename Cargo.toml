@@ -1,6 +1,5 @@
 [workspace]
 resolver = "2"
-
 members = [
     "util",
     "aoc_2015",
@@ -16,6 +15,9 @@ members = [
     "aoc_2025",
     "aoc_2026",
 ]
+
+[workspace.package]
+edition = "2024"
 
 [workspace.dependencies]
 bitvec = "1"
