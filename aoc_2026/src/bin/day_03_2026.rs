@@ -1,6 +1,8 @@
 use std::collections::HashSet;
 use std::str::FromStr;
 
+use rayon::prelude::*;
+
 struct Forest {
     trees: Vec<(isize, isize)>,
 }
@@ -10,30 +12,42 @@ impl Forest {
         let len: usize = self.trees.len();
         let set: HashSet<(isize, isize)> = self.trees.iter().copied().collect();
 
-        let mut nb_squares: usize = 0;
-        let mut nb_rotated_squares: usize = 0;
+        // We need to fold THEN reduce, because in rayon, a fold stills lands multiple results that need to be reduced
+        // We can't use reduce directly, the output type is not aligned with the input type
 
-        for i in 0..(len - 1) {
-            for j in i + 1..len {
-                //Comparing any pair of tree.
+        let (nb_squares, nb_rotated_squares): (usize, usize) = (0..len - 1)
+            .into_par_iter()
+            .flat_map(|i| {
                 let (x_i, y_i) = self.trees[i];
-                let (x_j, y_j) = self.trees[j];
-                let d_x = x_j - x_i;
-                let d_y = y_j - y_i;
-                // The second point must be under or at the same height
-                // And to the right
-                if d_x > 0 && d_y >= 0 {
-                    // Test if the other corners (bottom left and bottom right) are trees
-                    let bottom_right: (isize, isize) = (x_j - d_y, y_j + d_x);
-                    let bottom_left: (isize, isize) = (x_i - d_y, y_i + d_x);
-                    if set.contains(&bottom_right) && set.contains(&bottom_left) {
-                        let flat: usize = (d_y == 0) as usize;
-                        nb_squares += flat;
-                        nb_rotated_squares += 1 - flat;
+                (i + 1..len)
+                    .into_par_iter()
+                    .map(|j| {
+                        let (x_j, y_j) = self.trees[j];
+                        ((x_i, y_i), (x_j, y_j))
+                    })
+                    .collect::<Vec<((isize, isize), (isize, isize))>>()
+            })
+            .fold(
+                || (0usize, 0usize),
+                |(mut acc_nb_squares, mut acc_nb_rotated_squares), ((x_i, y_i), (x_j, y_j))| {
+                    let d_x = x_j - x_i;
+                    let d_y = y_j - y_i;
+                    // The second point must be under or at the same height
+                    // And to the right
+                    if d_x > 0 && d_y >= 0 {
+                        // Test if the other corners (bottom left and bottom right) are trees
+                        let bottom_right: (isize, isize) = (x_j - d_y, y_j + d_x);
+                        let bottom_left: (isize, isize) = (x_i - d_y, y_i + d_x);
+                        if set.contains(&bottom_right) && set.contains(&bottom_left) {
+                            let flat: usize = (d_y == 0) as usize;
+                            acc_nb_squares += flat;
+                            acc_nb_rotated_squares += 1 - flat;
+                        }
                     }
-                }
-            }
-        }
+                    (acc_nb_squares, acc_nb_rotated_squares)
+                },
+            )
+            .reduce(|| (0usize, 0usize), |a, b| (a.0 + b.0, a.1 + b.1));
 
         (nb_squares, nb_squares + nb_rotated_squares)
     }
